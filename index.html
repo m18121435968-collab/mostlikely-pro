@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mostlikely Pro</title>
+    <meta
+      name="description"
+      content="Mostlikely Pro：测测你的打法气质最像哪位无畏契约职业选手。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel" aria-labelledby="site-title">
+        <div class="brand-row">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Mostlikely Pro</span>
+        </div>
+        <div class="hero-copy">
+          <p class="kicker">VALORANT identity draft</p>
+          <h1 id="site-title">测测最像你的无畏契约职业选手</h1>
+          <p>
+            用 25 道题判断你的对枪选择、残局习惯、沟通风格和队伍定位。最后像选秀揭晓一样，逐步展示你的赛区、战队、位置和最像的职业选手。
+          </p>
+        </div>
+        <div class="signal-grid" aria-label="测试维度">
+          <span>瞄准</span>
+          <span>指挥</span>
+          <span>突破</span>
+          <span>纪律</span>
+          <span>创造力</span>
+          <span>残局</span>
+        </div>
+      </section>
+
+      <section class="quiz-panel" aria-live="polite">
+        <div id="start-screen" class="screen active">
+          <div class="panel-header">
+            <p class="kicker">2 分钟完成</p>
+            <h2>打法比段位更诚实</h2>
+          </div>
+          <p class="intro">
+            这不是官方测试，也不是实力评估。它更像一个电竞版选秀夜：你的每个选择都会影响隐藏打法维度，最后生成一张可分享的职业选手气质卡。
+          </p>
+          <button id="start-btn" class="primary-btn" type="button">
+            <span class="btn-icon" aria-hidden="true"></span>
+            开始测试
+          </button>
+          <p class="source-note">
+            原型参考公开职业选手资料与社区常见打法印象，选手名单和题目都可以继续扩展。
+          </p>
+        </div>
+
+        <div id="question-screen" class="screen">
+          <div class="progress-row">
+            <span id="progress-text">1 / 25</span>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progress-bar"></span>
+            </div>
+          </div>
+          <div class="question-block">
+            <p id="question-tag" class="kicker">round read</p>
+            <h2 id="question-title"></h2>
+          </div>
+          <div id="answers" class="answers"></div>
+          <button id="back-btn" class="ghost-btn" type="button">上一题</button>
+        </div>
+
+        <div id="reveal-screen" class="screen">
+          <div class="reveal-stage">
+            <p class="kicker">Mostlikely Pro Reveal</p>
+            <div id="reveal-label" class="reveal-label">正在分析你的打法</div>
+            <div id="reveal-value" class="reveal-value">LOCKING IN</div>
+            <div id="reveal-media" class="reveal-media" aria-hidden="true">
+              <div class="region-emblem">MP</div>
+            </div>
+            <div class="scan-line" aria-hidden="true"></div>
+            <div id="reveal-pills" class="reveal-pills"></div>
+          </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+          <div class="result-card">
+            <div class="result-ribbon">
+              <p class="kicker">你的 Mostlikely Pro</p>
+              <span>FINAL LOCK</span>
+            </div>
+            <div class="result-topline">
+              <div>
+                <h2 id="result-name"></h2>
+                <p id="result-title" class="result-title"></p>
+              </div>
+              <span id="result-score"></span>
+            </div>
+
+            <div class="player-meta" aria-label="选手信息">
+              <div>
+                <span>赛区</span>
+                <strong id="result-region"></strong>
+              </div>
+              <div>
+                <span>战队</span>
+                <strong id="result-team"></strong>
+              </div>
+              <div>
+                <span>位置</span>
+                <strong id="result-role"></strong>
+              </div>
+            </div>
+
+            <div class="result-visuals" aria-label="结果图片">
+              <div id="result-player-photo" class="result-photo"></div>
+              <div class="result-side-stack">
+                <div id="result-team-logo" class="result-logo"></div>
+                <div class="result-match-note">
+                  <span>match profile</span>
+                  <strong id="result-match-line"></strong>
+                </div>
+              </div>
+            </div>
+
+            <p id="result-summary" class="result-summary"></p>
+            <div id="trait-bars" class="trait-bars"></div>
+            <div class="result-columns">
+              <div>
+                <h3>你的强项</h3>
+                <ul id="result-strengths"></ul>
+              </div>
+              <div>
+                <h3>容易翻车</h3>
+                <ul id="result-risks"></ul>
+              </div>
+            </div>
+            <p id="share-text" class="share-text"></p>
+          </div>
+          <div class="result-actions">
+            <button id="copy-btn" class="primary-btn" type="button">
+              复制分享文案
+            </button>
+            <button id="restart-btn" class="ghost-btn" type="button">重新测试</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
