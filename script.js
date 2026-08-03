@@ -40,6 +40,8 @@ const regionLogos = {
 
 const QUESTIONS_PER_RUN = 30;
 const QUESTION_BANK_SIZE = 80;
+const QUESTION_OPTIONS = [10, 15, 20, 25, 30];
+const SITE_URL = "https://m18121435968-collab.github.io/mostlikely-pro/";
 
 const cnTeamLogo = {
   edg: [wikiFile("Edward Gaming logo.png"), wikiFile("EDward Gaming logo.png"), teamLogo("edward-gaming"), teamLogo("edg")],
@@ -1151,6 +1153,7 @@ questions.push(
 
 const state = {
   index: 0,
+  questionCount: QUESTIONS_PER_RUN,
   activeQuestions: [],
   picks: [],
   score: Object.fromEntries(traits.map((trait) => [trait, 0])),
@@ -1170,6 +1173,8 @@ const startBtn = document.querySelector("#start-btn");
 const backBtn = document.querySelector("#back-btn");
 const restartBtn = document.querySelector("#restart-btn");
 const copyBtn = document.querySelector("#copy-btn");
+const copyLinkBtn = document.querySelector("#copy-link-btn");
+const countOptions = [...document.querySelectorAll("[data-question-count]")];
 const progressText = document.querySelector("#progress-text");
 const progressBar = document.querySelector("#progress-bar");
 const questionTag = document.querySelector("#question-tag");
@@ -1180,7 +1185,8 @@ const revealValue = document.querySelector("#reveal-value");
 const revealPills = document.querySelector("#reveal-pills");
 
 function q(tag, title, answers) {
-  return { tag, title, answers };
+  q.sequence = (q.sequence || 0) + 1;
+  return { id: `question-${q.sequence}`, tag, title, answers };
 }
 
 function a(label, weights) {
@@ -1220,12 +1226,14 @@ function resetScores() {
   });
 }
 
-function pickQuestionSet() {
-  return [...questions]
-    .map((question) => ({ question, sort: Math.random() }))
-    .sort((a, b) => a.sort - b.sort)
-    .slice(0, QUESTIONS_PER_RUN)
-    .map(({ question }) => question);
+function pickQuestionSet(count = state.questionCount) {
+  const targetCount = QUESTION_OPTIONS.includes(count) ? count : QUESTIONS_PER_RUN;
+  const selected = shuffleItems(questions).slice(0, targetCount);
+  const uniqueIds = new Set(selected.map((question) => question.id));
+  if (uniqueIds.size !== selected.length) {
+    throw new Error("Question set contains duplicate questions");
+  }
+  return selected;
 }
 
 function shuffleItems(items) {
@@ -1238,7 +1246,7 @@ function shuffleItems(items) {
 }
 
 function currentQuestions() {
-  return state.activeQuestions.length ? state.activeQuestions : questions.slice(0, QUESTIONS_PER_RUN);
+  return state.activeQuestions.length ? state.activeQuestions : questions.slice(0, state.questionCount);
 }
 
 function renderQuestion() {
@@ -1668,11 +1676,23 @@ function renderResult({ winner, score }) {
     })
     .join("");
 
-  const share = `我在 Mostlikely Pro 测出来最像 ${winner.name}：${winner.region} / ${winner.team} / ${winner.role}，相似度 ${score}%。`;
+  const share = `我在 Mostlikely Pro 测出来最像 ${winner.name}：${winner.region} / ${winner.team} / ${winner.role}，相似度 ${score}%。\n\n测测你最像哪位无畏契约职业选手：${SITE_URL}`;
   document.querySelector("#share-text").textContent = share;
+  document.querySelector("#moment-share-text").textContent = "朋友圈文案已生成。复制后配上二维码截图，朋友就能直接扫码进入测试。";
   copyBtn.dataset.share = share;
   showScreen("result");
 }
+
+countOptions.forEach((button) => {
+  button.addEventListener("click", () => {
+    state.questionCount = Number(button.dataset.questionCount);
+    countOptions.forEach((option) => {
+      const selected = option === button;
+      option.classList.toggle("is-selected", selected);
+      option.setAttribute("aria-pressed", String(selected));
+    });
+  });
+});
 
 startBtn.addEventListener("click", () => {
   clearRevealTimers();
@@ -1711,5 +1731,17 @@ copyBtn.addEventListener("click", async () => {
     }, 1400);
   } catch {
     copyBtn.textContent = "复制失败，请手动复制";
+  }
+});
+
+copyLinkBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(`测测你最像哪位无畏契约职业选手：${SITE_URL}`);
+    copyLinkBtn.textContent = "链接已复制";
+    setTimeout(() => {
+      copyLinkBtn.textContent = "复制网站链接";
+    }, 1400);
+  } catch {
+    copyLinkBtn.textContent = "复制失败";
   }
 });

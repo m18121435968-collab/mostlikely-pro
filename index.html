@@ -21,7 +21,7 @@
           <p class="kicker">VALORANT identity draft</p>
           <h1 id="site-title">测测最像你的无畏契约职业选手</h1>
           <p>
-            用 25 道题判断你的对枪选择、残局习惯、沟通风格和队伍定位。最后像选秀揭晓一样，逐步展示你的赛区、战队、位置和最像的职业选手。
+            用 30 道题判断你的对枪选择、残局习惯、沟通风格和队伍定位。最后像选秀揭晓一样，逐步展示你的赛区、战队、位置和最像的职业选手。
           </p>
         </div>
         <div class="signal-grid" aria-label="测试维度">
@@ -43,10 +43,29 @@
           <p class="intro">
             这不是官方测试，也不是实力评估。它更像一个电竞版选秀夜：你的每个选择都会影响隐藏打法维度，最后生成一张可分享的职业选手气质卡。
           </p>
+          <div class="question-count-picker" aria-labelledby="question-count-label">
+            <span id="question-count-label" class="picker-label">选择测试长度</span>
+            <div class="count-options" role="group" aria-label="测试题目数量">
+              <button class="count-option" type="button" data-question-count="10">10题</button>
+              <button class="count-option" type="button" data-question-count="15">15题</button>
+              <button class="count-option" type="button" data-question-count="20">20题</button>
+              <button class="count-option" type="button" data-question-count="25">25题</button>
+              <button class="count-option is-selected" type="button" data-question-count="30" aria-pressed="true">30题</button>
+            </div>
+          </div>
           <button id="start-btn" class="primary-btn" type="button">
             <span class="btn-icon" aria-hidden="true"></span>
             开始测试
           </button>
+          <div class="share-kit compact-share" aria-label="朋友圈分享">
+            <div>
+              <p class="kicker">SHARE TO MOMENTS</p>
+              <strong>扫码或复制链接，发给朋友一起测</strong>
+              <p>朋友圈不支持网页直接代发，长按二维码保存，或复制链接和文案即可分享。</p>
+            </div>
+            <img src="assets/share-qr.png" alt="Mostlikely Pro 分享二维码" />
+            <button id="copy-link-btn" class="ghost-btn" type="button">复制网站链接</button>
+          </div>
           <p class="source-note">
             原型参考公开职业选手资料与社区常见打法印象，选手名单和题目都可以继续扩展。
           </p>
@@ -54,7 +73,7 @@
 
         <div id="question-screen" class="screen">
           <div class="progress-row">
-            <span id="progress-text">1 / 25</span>
+            <span id="progress-text">1 / 30</span>
             <div class="progress-track" aria-hidden="true">
               <span id="progress-bar"></span>
             </div>
@@ -133,6 +152,14 @@
               </div>
             </div>
             <p id="share-text" class="share-text"></p>
+            <div class="share-kit result-share" aria-label="分享结果到朋友圈">
+              <img src="assets/share-qr.png" alt="Mostlikely Pro 分享二维码" />
+              <div>
+                <p class="kicker">朋友圈分享</p>
+                <strong>复制文案 + 配二维码，朋友扫码就能测</strong>
+                <p id="moment-share-text"></p>
+              </div>
+            </div>
           </div>
           <div class="result-actions">
             <button id="copy-btn" class="primary-btn" type="button">
